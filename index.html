@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Task Tracker</title>
+<style>
+body {
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+
+.container {
+  max-width:500px;
+  margin:auto;
+}
+
+input {
+  padding:10px;
+  width:70%;
+}
+
+button {
+  padding:10px;
+  background:#38bdf8;
+  border:none;
+  cursor:pointer;
+}
+
+.task {
+  background:#1e293b;
+  padding:10px;
+  margin:10px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.done {
+  text-decoration:line-through;
+  color:gray;
+}
+
+.progress {
+  background:#334155;
+  height:10px;
+  border-radius:5px;
+  margin:20px 0;
+}
+
+.progress-bar {
+  height:10px;
+  background:#38bdf8;
+  width:0%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Smart Task Tracker</h1>
+
+<div class="container">
+
+<input id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<div class="progress">
+  <div class="progress-bar" id="bar"></div>
+</div>
+
+<p id="stats"></p>
+
+<div id="tasks"></div>
+
+</div>
+
+<script>
+let tasks = [];
+
+function addTask() {
+  let text = document.getElementById("taskInput").value;
+  if(text === "") return;
+
+  tasks.push({text:text, done:false});
+  document.getElementById("taskInput").value = "";
+  render();
+}
+
+function toggleTask(index) {
+  tasks[index].done = !tasks[index].done;
+  render();
+}
+
+function deleteTask(index) {
+  tasks.splice(index,1);
+  render();
+}
+
+function render() {
+  let html = "";
+  let completed = 0;
+
+  tasks.forEach((t,i) => {
+    if(t.done) completed++;
+
+    html += `
+    <div class="task ${t.done ? "done" : ""}">
+      <span onclick="toggleTask(${i})">${t.text}</span>
+      <button onclick="deleteTask(${i})">X</button>
+    </div>`;
+  });
+
+  document.getElementById("tasks").innerHTML = html;
+
+  let percent = tasks.length ? (completed/tasks.length)*100 : 0;
+  document.getElementById("bar").style.width = percent + "%";
+
+  document.getElementById("stats").innerText =
+    `Completed: ${completed} / ${tasks.length}`;
+}
+</script>
+
+</body>
+</html>
